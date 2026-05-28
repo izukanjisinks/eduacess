@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduFlow Pro - Course Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 8px 24px rgba(29, 32, 63, 0.08);
+        }
+        /* Custom scrollbar for a tech-forward feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dfe0ff;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#3e4756",
+                      "surface-container": "#e5eeff",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#3f4958",
+                      "accent-electric": "#3F51D5",
+                      "surface-variant": "#d3e4fe",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#d2dcee",
+                      "tertiary-fixed-dim": "#bdc7d8",
+                      "on-surface-variant": "#454654",
+                      "surface-deep": "#1D203F",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#121c29",
+                      "tertiary-fixed": "#d9e3f5",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#5a5c7f",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-container": "#d6d9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "inverse-surface": "#213145",
+                      "primary-fixed": "#dfe0ff",
+                      "secondary": "#595c7e",
+                      "on-background": "#0b1c30",
+                      "surface-container-low": "#eff4ff",
+                      "outline-variant": "#c5c5d7",
+                      "outline": "#757686",
+                      "primary-container": "#3f51d5",
+                      "on-secondary-fixed": "#161937",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-fixed": "#e0e0ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-container": "#d5d7ff",
+                      "primary-fixed-dim": "#bcc2ff",
+                      "inverse-primary": "#bcc2ff",
+                      "tertiary-container": "#576170",
+                      "on-primary-fixed": "#000b62",
+                      "soft-wash": "#E3EDFF",
+                      "surface-bright": "#f8f9ff",
+                      "on-surface": "#0b1c30",
+                      "surface": "#f8f9ff",
+                      "primary": "#2235bd",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#3d4fd3",
+                      "on-secondary-fixed-variant": "#414465",
+                      "secondary-fixed-dim": "#c2c3eb",
+                      "on-primary-fixed-variant": "#1f33bb",
+                      "content-premium": "#F8FAFC"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "max-width": "1280px"
+              },
+              "fontFamily": {
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "title-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-deep border-b border-outline-variant dark:border-on-tertiary-container">
+<div class="max-w-max-width mx-auto px-margin-desktop flex justify-between items-center h-20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-size: 32px;">school</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">EduFlow Pro</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary py-2 font-title-md text-title-md" href="#">Catalog</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-colors font-title-md text-title-md" href="#">My Learning</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-colors font-title-md text-title-md" href="#">Payments</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full transition-all">search</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="Alex Rivers" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a young man with a friendly expression, styled for a corporate modern tech environment. The lighting is bright and clean with a high-key soft white background. He is wearing a minimalist navy blue sweater, echoing the primary brand colors. The visual style is crisp, high-resolution, and projects an aura of intellectual focus and premium education." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqOH73cyhaWrNAEKkMZpVnkrDtblQfDd5wJq6wOQI1wNWmKBv62TmHGPdec80xZzFJwOsLzCWl7_oPzdlhXeCDrleNPa44DnEwby-3Ug1xbF3QO-uYn8-Y61Dq-d-wKAY7P0W6oifjz0M2GXa8aC3ahUDkkyNoLkWOzpJekTIglnhmsw7r_9UQ7fidjdkiyZEu5kUUaUifZX-9UTu9RSHar9Vq_3r4EhWSIRxXsm8cyto1PWVntbonDBeYQdKW9W-qv2BmX8hxfIs"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-max-width mx-auto">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden lg:flex flex-col py-6 gap-2 h-[calc(100vh-80px)] w-72 sticky top-20 bg-surface-container-low dark:bg-surface-deep shadow-sm">
+<div class="px-6 mb-8">
+<p class="font-title-md text-title-md font-bold text-primary">Alex Rivers</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Premium Member</p>
+</div>
+<a class="bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full mx-2 px-4 py-3 flex items-center gap-3 transition-all scale-95 duration-100" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-md text-body-md">Catalog</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container mx-2 px-4 py-3 flex items-center gap-3 hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-body-md text-body-md">My Learning</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container mx-2 px-4 py-3 flex items-center gap-3 hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payments</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container mx-2 px-4 py-3 flex items-center gap-3 hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-body-md text-body-md">Bookmarks</span>
+</a>
+<div class="mt-auto">
+<a class="text-on-surface-variant dark:text-on-tertiary-container mx-2 px-4 py-3 flex items-center gap-3 hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 px-margin-mobile md:px-margin-desktop py-10 pb-32 lg:pb-10">
+<!-- Header Section -->
+<section class="mb-12">
+<h1 class="font-display-lg text-display-lg text-on-background mb-4">Course Catalog</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Elevate your technical expertise with our curated selection of high-performance lecture series designed for the modern professional.</p>
+</section>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-3 mb-10">
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded-full font-label-sm text-label-sm">All Courses</button>
+<button class="px-4 py-1.5 bg-soft-wash text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-fixed transition-colors">Development</button>
+<button class="px-4 py-1.5 bg-soft-wash text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-fixed transition-colors">Design</button>
+<button class="px-4 py-1.5 bg-soft-wash text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-fixed transition-colors">Business</button>
+<button class="px-4 py-1.5 bg-soft-wash text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-fixed transition-colors">AI &amp; ML</button>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Course Card 1: Premium -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary z-10"></div>
+<div class="relative h-48 overflow-hidden">
+<img alt="Advanced UI Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated macro photograph of high-end computer hardware with glowing blue and violet circuit traces. The lighting is cinematic, dark and moody, with sharp highlights on metallic surfaces. This represents advanced engineering and technical depth. The overall aesthetic is professional, futuristic, and premium, utilizing a cool-toned color palette of deep navy and electric indigo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWInj8GW92dTkyU4X-D2304TNfQzV8CM0qrp0i9NYKx-Lo1gsQCAammLHz2x-TlGJxqMmzhaHvMGv8RBc-Z8m01BhtmK4hFWEwmkgGCM97pfZO_NWaVMOCBqrmxDxgajEWallRUFpwDaogLONYIZ2MkwxUcStSekTLR9EJlmqZrw2ILdE9rk7kVC00DM02fdWZ9XdbVmw-Wc615Sxy3zJiVveiRCq8FB7uwMw8g_5MlvRqoVtRcmChwoeqAYd-B3wQPwyxd6PpVO4"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            PREMIUM
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">DEVELOPMENT</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Advanced UI Engineering with React &amp; WebGL</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Master complex animation cycles and high-performance rendering for modern web applications.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Sarah Chen" data-alt="A close-up professional avatar of a female instructor with an focused, intelligent expression. She is in a minimalist studio with soft, diffused lighting. The background is a clean neutral grey, making her stand out. She exudes authority and technical expertise, perfect for a high-end educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4K8hV33G5Tx8H0vcoDVMJmnbHoCJECQW0w3KgFu23Qy8_EfSttZfhL_GAkjs_RsKPmYDLcWvThiqt-isqdjSkO78Yz1CwvUSPJYKfGze94hgpiku3hlnOTOHCnc0sanOQUxY3epTpzKfwi8rq912P7W5I-U-6oygU7JDjf7iYTuLDxwY6K4BO-1UUzd4Mle9Sy5uiN0XH9kn8Dvc100GDwzZ4X27VG1y5wZRW6peSgMGBi88Zh91WCy7LCyAVC9M34jOoaJqWC8Y"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dr. Sarah Chen</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$149.00</span>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Cybersecurity Pro" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist digital artwork representing cybersecurity, featuring a complex network of white lines and nodes over a deep midnight blue background. Subtle glowing points emphasize security checkpoints. The lighting is focused and clean, creating a sense of organized complexity and digital safety. The style is modern, technical, and corporate, using high-contrast tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIuVR6br4IhlksCy-9Tutk-urhcMQXPXGOy9nM0TWxCDVPvN9FNhsraCKL-HAxQzjPSJbHuZZP-huBR0JxZOGfKTvjZFaPcQanu6To5ogo8ljgZn9O7Txbqdde8MR8zX5tw-AYXMiWnsuDUNjgxqJgIt38x4__tyd6m_peDaqpYeCYAYgjF7lB0xjrAbnDdz8kKt9AJr9JXVVbHs4rhprrq0kawmdsYh6aNiEwUa7J4XehB86EJDxg5M99PsXv-_JyFn40OwpdUXU"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">SECURITY</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Ethical Hacking: Enterprise Defense Systems</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Build robust security frameworks to protect high-value corporate data assets from sophisticated threats.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Marcus Vane" data-alt="A high-resolution professional portrait of a male instructor with a sharp, analytical look. He is set against a blurred modern office background with blue accent lighting. The image is crisp and clean, reflecting a high level of professionalism and industry experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0N1c68oko_qlpf-Q13U-_-h9R-1xsgfjk6luh7VoK1qyef4ENxprF7JNkzohGuU8-pOWId-I_gn6qbk__en5JzQroAZL6EIt9m_JOPPWnhW2ciUxaCeHSRp2_k34mZE7NzU4TziFYYxsIpX8IVefx74YabpSiEMK5RUmCb5omGCYnsp5B2FWdWBSmKuhUz-HktGTmlRJP09wg7D8O9gRppASF3Gf2WP1McbtCyQW3S7x_03Du4GXW0SNH-gfFEEiBiulplCB--GA"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Marcus Vane</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$99.00</span>
+</div>
+</div>
+</article>
+<!-- Course Card 3: Premium -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary z-10"></div>
+<div class="relative h-48 overflow-hidden">
+<img alt="AI Strategy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An abstract visual representation of artificial intelligence as a fluid, flowing sculpture of light and data particles in shades of indigo and violet. The scene is set in a dark, infinite space with soft atmospheric glow. The lighting is elegant and ethereal, suggesting intelligence and innovation. The overall composition is balanced and premium, aligning with a tech-forward educational brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF-ZIjmH1tnS-fRf3eqfchW_Ofu7I3UwZEKrpIsCxYUtPuqHPXtkYGIPJxSheUWfFasGxXu3ZvXfOahyYAis7-ax--mMO1E-EPpVOkaMzhf_kDwC_PzWU9TQlduQjSnnOBioFkt3Rjvbjj1YAcfYYQUDuGeotdwlX6ftXIeG5uSAd1abcbQlE4PaM8Vgv8kIqoafi6altVkum3j9wGt5bZeMECR2I1X0fWuy1ghGAml_OFPaju7DLHqfEonvfzKpTqkKO_HybPaeg"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            PREMIUM
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">BUSINESS</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Generative AI Strategy for Product Leaders</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Learn to integrate LLMs and generative models into your product roadmap for maximum market impact.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Elena Rodriguez" data-alt="A close-up professional headshot of a confident woman with a welcoming yet authoritative presence. She is photographed in a high-key, modern architectural space with clean lines and soft daylight. The image is sophisticated and crisp, representing a leading expert in business and technology strategy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOuR7Zf5C3-pV-dQ6YOoMxmTnhEkxoZ--htsnFoG1v1C1OB4UfowWjgV_bSVoda8BQ1rBhyK4Lr4qWf4a5OQuxU4o8d1OUlUm7QbUfzmSvXEMVFoNsWx1o2SNRJL2GAxao-f9N42cw_-nVS2zYFlJlfSjPNKnXV4oCLg0yab2iOu4iuJ9EWZy2IQHtfGU6tYtfOmWXT1YheRqFPOs8T6B_35IBC4MLOoAdXolUZJUBb32R9pz5UWwacH9cdL5WQ-ZdU-1Jal9RXYs"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Elena Rodriguez</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$199.00</span>
+</div>
+</div>
+</article>
+<!-- Course Card 4 -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Design Systems" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A highly organized layout of geometric shapes, typography blocks, and color swatches, representing a modern design system. The palette is dominated by soft grays, indigo, and white. The lighting is flat and even, mimicking a professional design software interface. The mood is precise, orderly, and highly aesthetic, emphasizing clarity and systematic design thinking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWnDKJcuerfw52dIyIFQrOvOA6tvhrhml7PZFgDEjw0S55cmsV_l8a2gQzgV-I1gHVg8zyy1VhgbkAANDWQb1tsIZUNqTQikyvs2r51SAp_XU8m6AbgjUM00c1sGCCaIW7Dv1CqkLompbX-0MA49hfSfxL2ZPZPPp3uKG_u1sUsLq7x92RmnfpTxFzJxyr6kZv0zyJsCFRMVgX1hMu89mW7bmJoEVL3_9Q5-UoZjSloMDPVN91EsjVTmF0I4tPne0PgGNiZ8tcKv8"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">DESIGN</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Scalable Design Systems for Enterprise</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Architect robust, multi-platform design systems that bridge the gap between Figma and Production.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Julianne Moore" data-alt="A portrait of a creative professional woman with an artistic yet polished style. The background is a minimalist design studio with soft natural light. She has a sharp, discerning look. The overall image is high-quality and reflects a premium standard of design education and mentorship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUnLyh0gO64G9mBugTk24We7g-eRrwmkZuNbYkOSNNpFURBLHX74pjRWZKGcUBQJYPPCN1T4kOpzv6DdD05EARBHoWHu0uRk-k760XcJRs5NtWybMvkkf2T6FZOt6EE_CgU2sT0r1U-ieyxIMD6XyeSHATFIAxSH4BBXYffdoA7hwuYnS5hNZniiNq-58zaIpB6Q9iBJo1AQsWEH4Q7jXIuTXnwRAtHX97x5op_v-bTRZ_q0oZEpOqMxek3xg7vIaquS2U2eERDcc"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Julianne Moore</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$79.00</span>
+</div>
+</div>
+</article>
+<!-- Course Card 5 -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Python Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A screen displaying clean, elegant lines of code in a high-contrast dark-mode editor. Syntax highlighting features shades of primary blue and electric teal. The focus is shallow, with the background code softly blurred. This represents high-level programming and architectural thinking. The aesthetic is modern, technical, and serene, focusing on the beauty of clean logic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAog88fVkVrcw2oSgCBcA8QIiAIg1Bk13rB6qtk2rMFdoKPF4sTbyNgkb90QUisuA3MCkBkfveFie_pWnNxw8L_L8mXRMMGUZj870H5izEpOAfP4N5j0KnHuTelFvyNOoa5Y2V2XaouQCrHiHQMUGEyyTckjDIYNeVqhE8NL2ZMdgeQcUqoDrnGf23xM-2ZK5E2Uf_NgIE3n56f-KfJV6BrZVwEJGrP6AMFbQb_6EiPznzzZU22SVbayJTysJE0K4SzFlv39_7PSLs"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">DEVELOPMENT</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Python Backend Architecture: Clean Code</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Go beyond the basics. Learn design patterns and scalable architecture for mission-critical systems.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="David Park" data-alt="A high-resolution professional portrait of an East Asian male instructor with a sophisticated, intellectual expression. He is wearing a dark, minimalist blazer and is set against a brightly lit, modern office background. The image is crisp, professional, and reflects technical authority and experience in software engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4EiI_53Cv68PWyFrnpcYcO5CKUrjoug0Ck5fGc2S6JsZ0OFRTDlOxTsPEnsgR6DOMc-Bc4AiV6bkY3ajVYSq0Qvp0T6VBuF4NZbQ_ggdNjCU0XXbTbg5bRhL2K4ZgkCUVS8M-x8l10xRBMZPaWyX_jHzxCoBEiXbwmAw3IpuPsmkZgfI0XSkPydzmnT6WW2PkC_edoCKGOE2XFBw10nlJP_Gj06bH6N1EQcIqHGLSRqeDkCj4dPyx_Szc4j4ogd_-GSUvke5Oo7Y"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">David Park</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$89.00</span>
+</div>
+</div>
+</article>
+<!-- Course Card 6: Premium -->
+<article class="premium-card-hover bg-surface-container-lowest border border-soft-wash rounded-xl overflow-hidden flex flex-col group relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary z-10"></div>
+<div class="relative h-48 overflow-hidden">
+<img alt="Data Science" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A 3D visualization of complex data charts and graphs floating in a clean, minimalist space. The charts use a sophisticated palette of blues, purples, and whites with high-key lighting. The style is modern, analytical, and premium. The background is a soft, off-white gradient that gives the data a sense of depth and lightness, representing advanced data science and analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMmfANTjc8f9gRhIfIUkr5uo4sniFgUrFEGmAX-W2jzmTZgxy-0X9xvs6vVdOstVpyvIDICHpAgQUZrP4NW91mwA5aO2fAc2xhTwX1krMWXGz-XXSwAdGptkg92qkMTCDsgMmZ5i-zOkYbKQdl0ASUiIM4T_EgC7cmukTjTjMKV9pUErLjVnzB7DoPJ_SmLLANOwtodAF5UOcLvnJSkCsFDiTYk6SU32eS4-CwaYIioc3-JIZtYOO1jDfAOQPBHgvwqgU8aZIOcio"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            PREMIUM
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<span class="font-label-sm text-label-sm text-accent-electric mb-2">DATA SCIENCE</span>
+<h3 class="font-title-md text-title-md text-on-background mb-2">Predictive Analytics for Global Markets</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Deploy machine learning models that process real-time financial data for actionable market insights.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Sophia Lee" data-alt="A close-up portrait of a female instructor with an focused, data-driven look. She is in a high-tech lab environment with soft ambient blue lighting. The image quality is superb, showing fine detail and professional polish. Her expression is one of deep knowledge and focus, perfect for a high-end data science course." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6hskcRvYn2PpBYm6m9Pf5I3i_EzNazWixAF_B8umELzdhrkXjte5P4CLGFBj0hfWhJ4_YPlwBc1ohKgG77lhhdIXu3q3TWqXfyCY3-FjxaLiE0WynRtSJAqd9GWL6GX3QEH4IqIFEHrDICkf-p3Uth_-fLE4RicZwx7_Zgi0f4pLoMF9DquIiu2F8Ju3g_l9fyPrduPjUVt1qW-IxycCpj8H9uqN1jyHGHQjt1uLEfbGF8T-jSkBU6Zjnu8JkXxzSsKB6PAspJkk"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sophia Lee</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">$219.00</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-deep text-on-primary mt-20">
+<div class="max-w-max-width mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<span class="font-headline-lg text-headline-lg text-primary-fixed">EduFlow Pro</span>
+<p class="font-body-md text-body-md text-tertiary-fixed-dim max-w-sm">
+                    Premium educational platform for the next generation of technical leaders and innovators.
+                </p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed-dim mt-4">© 2024 EduFlow Academy. All rights reserved.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<a class="text-tertiary-fixed-dim hover:text-white transition-colors font-label-sm text-label-sm" href="#">Terms of Service</a>
+<a class="text-tertiary-fixed-dim hover:text-white transition-colors font-label-sm text-label-sm" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-tertiary-fixed-dim hover:text-white transition-colors font-label-sm text-label-sm" href="#">Help Center</a>
+<a class="text-tertiary-fixed-dim hover:text-white transition-colors font-label-sm text-label-sm" href="#">Affiliate</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-surface-container-lowest dark:bg-surface-deep border-t border-outline-variant shadow-lg rounded-t-full">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-5 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container px-5 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm">Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container px-5 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container px-5 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</a>
+</nav>
+<!-- FAB (Contextual for Catalog: Help or Support) -->
+<button class="fixed right-6 bottom-24 md:bottom-6 bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined">support_agent</span>
+</button>
+<script>
+        // Simple micro-interaction for filter chips
+        const chips = document.querySelectorAll('button.rounded-full');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-soft-wash', 'text-primary');
+                });
+                chip.classList.remove('bg-soft-wash', 'text-primary');
+                chip.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>
